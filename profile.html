@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Profil User</title>
+
+<style>
+
+body{
+  font-family:Arial;
+  background:#f4f4f4;
+}
+
+.page{
+  padding:20px;
+}
+
+.profile-box{
+  max-width:420px;
+  margin:50px auto;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.profile-box img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  margin-bottom:10px;
+}
+
+.info{
+  text-align:left;
+  margin-top:20px;
+  padding:10px;
+  background:#f8f8f8;
+  border-radius:10px;
+}
+
+.info p{
+  margin:8px 0;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:10px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.login-btn{
+  background:#2e7d32;
+  color:white;
+}
+
+.logout-btn{
+  background:#c62828;
+  color:white;
+}
+
+.hidden{
+  display:none;
+}
+
+</style>
+<script>
+
+/* =======================
+   LOGIN
+======================= */
+
+function login(){
+
+  const gmail =
+  document.getElementById("gmail").value;
+
+  const nomor =
+  document.getElementById("nomor").value;
+
+  const password =
+  document.getElementById("password").value;
+
+  if(!gmail || !nomor || !password){
+    alert("Isi semua data dulu!");
+    return;
+  }
+
+  const user = {
+    gmail: gmail,
+    nomor: nomor,
+    password: password,
+    alamat: "Belum diisi"
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  tampilkanUser();
+
+}
+
+/* =======================
+   TAMPILKAN USER
+======================= */
+
+function tampilkanUser(){
+
+  const user =
+  JSON.parse(localStorage.getItem("user"));
+
+  if(user){
+
+    document.getElementById("emailDisplay").innerText = user.gmail;
+    document.getElementById("nomorDisplay").innerText = user.nomor;
+    document.getElementById("alamatDisplay").innerText = user.alamat;
+
+    document.getElementById("loginForm").classList.add("hidden");
+    document.getElementById("logoutBtn").classList.remove("hidden");
+
+  }
+
+}
+
+/* =======================
+   LOGOUT
+======================= */
+
+function logout(){
+
+  localStorage.removeItem("user");
+
+  location.reload();
+
+}
+
+/* =======================
+   AUTO CHECK LOGIN
+======================= */
+
+window.onload = function(){
+  tampilkanUser();
+};
+
+</script>
+
+</head>
+<body>
+<header class="navbar">
+
+  <div class="logo">
+    Cainly
+  </div>
+
+  <nav>
+
+    <a href="index.html">
+      Home
+    </a>
+
+    <a href="produk.html">
+      Produk
+    </a>
+
+    <a href="custom.html">
+      Custom
+    </a>
+
+    <a href="profile.html">
+      Profil
+    </a>
+
+  </nav>
+
+  <div class="nav-right">
+
+    <button id="darkBtn">
+      🌙
+    </button>
+
+    <div class="cart-icon"
+    onclick="window.location.href='keranjang.html'">
+
+      🛒
+
+      <span id="cartCount">
+        0
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+<div class="page">
+  <link rel="stylesheet" href="style.css">
+
+    <a href="index.html"
+  class="back-btn">
+
+    ← Kembali ke Beranda
+
+  </a>
+
+<div class="profile-box">
+
+  <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+
+  <h2 id="namaDisplay">User</h2>
+  <p id="emailDisplay">Belum login</p>
+
+  <!-- INFO USER -->
+  <div class="info">
+
+    <p>📱 Nomor: <span id="nomorDisplay">-</span></p>
+    <p>📍 Alamat: <span id="alamatDisplay">-</span></p>
+
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="loginForm">
+
+    <input type="text" id="gmail" placeholder="Gmail">
+
+    <input type="text" id="nomor" placeholder="Nomor HP">
+
+    <input type="text" id="alamat" placeholder="Alamat Lengkap">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="login-btn" onclick="login()">
+      Login
+    </button>
+
+  </div>
+
+  <!-- LOGOUT -->
+  <button class="logout-btn hidden" id="logoutBtn" onclick="logout()">
+    Logout
+  </button>
+
+</div>
+
+</div>
+
+<script>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Checkout Cainly</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    .checkout-box{
+      width:100%;
+      max-width:700px;
+
+      margin:auto;
+
+      background:white;
+
+      padding:35px;
+
+      border-radius:25px;
+
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .checkout-title{
+      text-align:center;
+
+      margin-bottom:30px;
+
+      color:rgb(91,35,35);
+    }
+
+    .checkout-form{
+      display:flex;
+      flex-direction:column;
+
+      gap:20px;
+    }
+
+    .checkout-form input,
+    .checkout-form textarea,
+    .checkout-form select{
+
+      width:100%;
+
+      padding:15px;
+
+      border:1px solid #ccc;
+
+      border-radius:12px;
+
+      font-size:16px;
+    }
+
+    .checkout-form textarea{
+      height:120px;
+      resize:none;
+    }
+
+    .payment-box{
+      margin-top:25px;
+
+      background:rgb(245,245,245);
+
+      padding:25px;
+
+      border-radius:20px;
+
+      text-align:center;
+    }
+
+    .payment-box img{
+      width:100%;
+      max-width:320px;
+
+      border-radius:15px;
+    }
+
+    .rekening{
+      font-size:22px;
+
+      color:rgb(91,35,35);
+
+      font-weight:bold;
+
+      margin-top:15px;
+    }
+
+    .cod-text{
+      font-size:18px;
+
+      color:rgb(68,68,68);
+
+      margin-top:10px;
+    }
+
+    .total-box{
+      margin-top:20px;
+
+      padding:20px;
+
+      border-radius:15px;
+
+      background:rgb(245,245,245);
+
+      font-size:22px;
+
+      font-weight:bold;
+
+      color:rgb(91,35,35);
+    }
+
+    .pay-btn{
+      width:100%;
+
+      margin-top:20px;
+
+      padding:16px;
+
+      border:none;
+
+      border-radius:12px;
+
+      background:rgb(91,35,35);
+
+      color:white;
+
+      font-size:18px;
+
+      cursor:pointer;
+    }
+
+  </style>
+
+</head>
+<body>
+  <header class="navbar">
+
+  <div class="logo">
+    Cainly
+  </div>
+
+  <nav>
+
+    <a href="index.html">
+      Home
+    </a>
+
+    <a href="produk.html">
+      Produk
+    </a>
+
+    <a href="custom.html">
+      Custom
+    </a>
+
+    <a href="profile.html">
+      Profil
+    </a>
+
+  </nav>
+
+  <div class="nav-right">
+
+    <button id="darkBtn">
+      🌙
+    </button>
+
+    <div class="cart-icon"
+    onclick="window.location.href='keranjang.html'">
+
+     🛒
+
+      <span id="cartCount">
+        0
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+
+<div class="page">
+
+  <a href="index.html"
+  class="back-btn">
+
+    ← Kembali ke Beranda
+
+  </a>
+
+  <div class="checkout-box">
+
+    <h1 class="checkout-title">
+      Checkout Pesanan
+    </h1>
+
+    <form class="checkout-form">
+
+      <input type="text"
+      id="nama"
+      placeholder="Nama Lengkap"
+      required>
+
+      <input type="text"
+      id="wa"
+      placeholder="Nomor WhatsApp Aktif"
+      required>
+
+      <textarea
+      id="alamat"
+      placeholder="Alamat Lengkap"
+      required></textarea>
+
+      <select id="paymentMethod"
+      onchange="ubahPembayaran()">
+
+        <option value="qris">
+          QRIS
+        </option>
+
+        <option value="bank">
+          Transfer Bank
+        </option>
+
+        <option value="cod">
+          COD (Bayar di Tempat)
+        </option>
+
+      </select>
+      <label>Bukti Pembayaran (QRIS/Transfer)</label>
+<input type="file" id="bukti" accept="image/*">
+
+    </form>
+
+    <!-- QRIS -->
+
+    <div class="payment-box"
+    id="qrisBox">
+
+      <h3>
+        Scan QRIS
+      </h3>
+
+      <img src="qris.jpg">
+
+    </div>
+
+    <!-- TRANSFER -->
+
+    <div class="payment-box"
+    id="bankBox"
+    style="display:none;">
+
+      <h3>
+        Transfer DANA
+      </h3>
+
+      <div class="rekening">
+
+        0895422953136
+
+      </div>
+
+      <p>
+        A/N Cainly Store
+      </p>
+
+    </div>
+
+    <!-- COD -->
+
+    <div class="payment-box"
+    id="codBox"
+    style="display:none;">
+
+      <h3>
+        Bayar di Tempat
+      </h3>
+
+      <p class="cod-text">
+
+        Pembayaran dilakukan saat
+        barang sampai di rumah.
+
+      </p>
+
+    </div>
+
+    <!-- TOTAL -->
+     <div class="payment-box">
+
+<h3>Koin Cainly</h3>
+
+<p>
+Koin tersedia:
+<span id="coinCheckout">0</span>
+</p>
+
+<button type="button"
+onclick="gunakanKoin()">
+
+Gunakan Semua Koin
+
+</button>
+
+</div>
+
+    <div class="total-box">
+
+      Total Pembayaran:
+      <span id="totalHarga">
+        Rp 0
+      </span>
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <div id="rincianPesanan">
+  <h3>🛒 Rincian Pesanan</h3>
+  <div id="listRincian"></div>
+</div>
+
+    <button class="pay-btn"
+    onclick="selesaiBayar()"
+    type="button">
+
+      Konfirmasi Pesanan
+
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function ubahPembayaran(){
+
+  const metode =
+  document.getElementById(
+    "paymentMethod"
+  ).value;
+
+  const qris =
+  document.getElementById(
+    "qrisBox"
+  );
+
+  const bank =
+  document.getElementById(
+    "bankBox"
+  );
+
+  const cod =
+  document.getElementById(
+    "codBox"
+  );
+
+  qris.style.display = "none";
+  bank.style.display = "none";
+  cod.style.display = "none";
+
+  if(metode === "qris"){
+
+    qris.style.display = "block";
+
+  }
+
+  else if(metode === "bank"){
+
+    bank.style.display = "block";
+
+  }
+
+  else if(metode === "cod"){
+
+    cod.style.display = "block";
+
+  }
+
+}
+
+</script>
+
+<script>
+
+window.addEventListener("load",()=>{
+
+  if(typeof tampilkanRincian === "function"){
+    tampilkanRincian();
+  }
+
+  if(typeof hitungTotal === "function"){
+    hitungTotal();
+  }
+
+  if(typeof toggleBukti === "function"){
+    toggleBukti();
+  }
+
+});
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

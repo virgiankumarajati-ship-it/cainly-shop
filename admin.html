@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>
+Admin Cainly
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+<body>
+
+<header class="navbar">
+
+  <div class="logo">
+    Cainly
+  </div>
+
+  <nav>
+
+    <a href="index.html">
+      Home
+    </a>
+
+    <a href="produk.html">
+      Produk
+    </a>
+
+    <a href="custom.html">
+      Custom
+    </a>
+
+    <a href="profile.html">
+      Profil
+    </a>
+
+  </nav>
+
+</header>
+
+<div class="page">
+
+  <div class="custom-container">
+
+    <h1 class="custom-title">
+
+      Admin Upload Produk
+
+    </h1>
+
+    <div class="custom-form">
+
+      <input
+      type="text"
+
+      id="namaProduk"
+
+      placeholder=
+      "Nama Produk">
+
+      <input
+      type="number"
+
+      id="hargaProduk"
+
+      placeholder=
+      "Harga Produk">
+
+      <input
+      type="text"
+
+      id="gambarProduk"
+
+      placeholder=
+      "Nama file gambar
+      contoh: produk8.jpg">
+
+      <button
+      class="submit-btn"
+
+      onclick="tambahProduk()">
+
+        Upload Produk
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module"
+src="firebase.js"></script>
+
+</body>
+</html>

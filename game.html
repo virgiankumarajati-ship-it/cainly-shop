@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Koin Cainly</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+<h1>🎮 Game Koin Cainly</h1>
+
+<h2>Koin Kamu: <span id="coin">0</span></h2>
+
+<p>Maksimal 100 koin per hari</p>
+
+<button onclick="mainGame()" class="checkout-btn">
+Mainkan Game
+</button>
+
+<br><br>
+
+<a href="checkout.html" class="back-btn">
+Gunakan Koin Saat Checkout
+</a>
+
+</div>
+
+<script>
+
+let coin =
+parseInt(localStorage.getItem("coin")) || 0;
+
+document.getElementById("coin").innerText =
+coin;
+
+const today =
+new Date().toLocaleDateString();
+
+let lastDate =
+localStorage.getItem("lastCoinDate");
+
+let todayCoin =
+parseInt(localStorage.getItem("todayCoin")) || 0;
+
+if(lastDate !== today){
+
+  localStorage.setItem("lastCoinDate",today);
+  localStorage.setItem("todayCoin",0);
+
+  todayCoin = 0;
+
+}
+
+function mainGame(){
+
+  if(todayCoin >= 100){
+
+    alert("Batas 100 koin hari ini sudah tercapai");
+    return;
+
+  }
+
+  let tebakan =
+  prompt("Tebak angka 1 - 5");
+
+  let random =
+  Math.floor(Math.random()*5)+1;
+
+  if(parseInt(tebakan) === random){
+
+    let hadiah = 10;
+
+    if(todayCoin + hadiah > 100){
+      hadiah = 100 - todayCoin;
+    }
+
+    coin += hadiah;
+    todayCoin += hadiah;
+
+    localStorage.setItem("coin",coin);
+    localStorage.setItem("todayCoin",todayCoin);
+
+    document.getElementById("coin").innerText =
+    coin;
+
+    alert("Benar! +" + hadiah + " koin");
+
+  }else{
+
+    alert("Salah. Angka yang benar: " + random);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Custom Cainly</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <header class="navbar">
+
+  <div class="logo">
+    Cainly
+  </div>
+
+  <nav>
+
+    <a href="index.html">
+      Home
+    </a>
+
+    <a href="produk.html">
+      Produk
+    </a>
+
+    <a href="custom.html">
+      Custom
+    </a>
+
+    <a href="profile.html">
+      Profil
+    </a>
+
+  </nav>
+
+  <div class="nav-right">
+
+    <button id="darkBtn">
+      🌙
+    </button>
+
+    <div class="cart-icon"
+    onclick="window.location.href='keranjang.html'">
+
+      🛒
+
+      <span id="cartCount">
+        0
+      </span>
+
+    </div>
+
+  </div>
+
+</header>
+
+<div class="page">
+
+  <a href="index.html"
+  class="back-btn">
+
+    ← Kembali ke Beranda
+
+  </a>
+
+  <div class="custom-container">
+
+    <h1 class="custom-title">
+      Custom Produk
+    </h1>
+
+    <p class="custom-subtitle">
+      Upload desain sendiri atau gunakan kain milikmu.
+    </p>
+
+    <form class="custom-form"
+    id="customForm">
+
+      <!-- NAMA -->
+
+      <input type="text"
+      id="nama"
+      placeholder="Nama Lengkap">
+
+      <!-- WA -->
+
+      <input type="text"
+      id="wa"
+      placeholder="Nomor WhatsApp">
+
+      <!-- PRODUK -->
+
+      <select id="produk">
+
+        <option>Kemeja</option>
+
+        <option>Hoodie</option>
+
+        <option>Jaket</option>
+
+        <option>Tas</option>
+
+      </select>
+
+      <!-- KAIN -->
+
+      <select id="kain">
+
+        <option>Gunakan Kain Sendiri?</option>
+
+        <option>Ya</option>
+
+        <option>Tidak</option>
+
+      </select>
+
+      <!-- UPLOAD -->
+
+      <input type="file"
+      id="uploadDesign"
+      accept="image/*">
+
+      <!-- PREVIEW -->
+
+      <div class="preview-box">
+
+        <img id="previewImage"
+        src="https://cdn-icons-png.flaticon.com/512/685/685655.png">
+
+      </div>
+
+      <!-- ALAMAT -->
+
+      <textarea
+      id="alamat"
+      placeholder="Alamat pengiriman kain"></textarea>
+
+      <!-- BUTTON -->
+
+      <button type="button"
+      class="submit-btn"
+      onclick="kirimCustom()">
+
+        Kirim Custom
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+/* =========================
+   PREVIEW IMAGE
+========================= */
+
+const uploadDesign =
+document.getElementById("uploadDesign");
+
+const previewImage =
+document.getElementById("previewImage");
+
+uploadDesign.addEventListener("change", function(){
+
+  const file = this.files[0];
+
+  if(file){
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+      previewImage.src =
+      e.target.result;
+
+    }
+
+    reader.readAsDataURL(file);
+
+  }
+
+});
+
+/* =========================
+   KIRIM WHATSAPP
+========================= */
+
+function kirimCustom(){
+
+  const nama =
+  document.getElementById("nama").value;
+
+  const wa =
+  document.getElementById("wa").value;
+
+  const produk =
+  document.getElementById("produk").value;
+
+  const kain =
+  document.getElementById("kain").value;
+
+  const alamat =
+  document.getElementById("alamat").value;
+
+  const file =
+  document.getElementById("uploadDesign").files[0];
+
+  /* VALIDASI */
+
+  if(
+    nama === "" ||
+    wa === "" ||
+    alamat === ""
+  ){
+
+    alert("Lengkapi data dulu!");
+    return;
+
+  }
+
+  /* STATUS FILE */
+
+  let desain = "";
+
+  if(file){
+
+    desain =
+    "Desain sudah diupload";
+
+  }else{
+
+    desain =
+    "Tidak upload desain";
+
+  }
+
+  /* PESAN */
+
+  const pesan =
+
+`CUSTOM ORDER BARU
+
+Nama:
+${nama}
+
+WhatsApp:
+${wa}
+
+Produk:
+${produk}
+
+Gunakan Kain Sendiri:
+${kain}
+
+Alamat:
+${alamat}
+
+Sertakan foto desain saat menghubungi admin
+
+Cainly Store`;
+
+  /* NOMOR ADMIN */
+
+  const nomorAdmin =
+  "62895422953136";
+
+  /* URL WA */
+
+  const url =
+  `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+
+  window.open(url,"_blank");
+
+  alert("Pesanan custom berhasil dikirim!");
+
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
